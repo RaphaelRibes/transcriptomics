@@ -16,6 +16,10 @@ cmd = [
 	'docker://quay.io/comparative-genomics-toolkit/cactus:v3.0.0'
 ]
 
+[tasks.makedir]
+args = ["version"]
+cmd = "mkdir -p results/{{ version }}"
+
 [tasks.all_minigraph]
 depends-on = ["trunc_minigraph", "full_minigraph"]
 cmd = "echo Scripts are running"
@@ -50,7 +54,7 @@ depends-on = [ { task = "pangenome", args = ["full"] } ]
 
 [tasks.pangenome]
 args = ["version"]
-depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] }, { task = "makedir", args = [ "{{ version }}" ] } ]
 cmd = [
     'sbatch',
     '--partition=sdt',
