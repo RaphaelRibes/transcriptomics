@@ -34,9 +34,9 @@ pixi run dl_sif
 pixi run all_pangenome
 ```
 
-3. Faire les representations:
+3. Faire touner pggb:
 ```sh
-pixi run all_odgi
+pixi run pggb
 ```
 
 Tada ! (3 jours de galere j'ai envie de me foutre en l'air)
