@@ -7,7 +7,7 @@ Meme principe que le cactus dans la vraie vie, quand on le touche on se pique et
 git clone https://gitlab.etu.umontpellier.fr/RaphaelRibes/transcriptomics.git
 ```
 
-0. (Recommander) Vider les logs:
+0. (Recommande) Vider les logs:
 ```sh
 pixi run clear
 ```
