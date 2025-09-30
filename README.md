@@ -2,6 +2,11 @@
 Meme principe que le cactus dans la vraie vie, quand on le touche on se pique et c'est chiant sa mere.
 
 ## Prerequis
+0. Clone le git:
+```sh
+git clone https://gitlab.etu.umontpellier.fr/RaphaelRibes/transcriptomics.git
+```
+
 1. Installer pixi:
 ```sh
 curl -fsSL https://pixi.sh/install.sh | sh
