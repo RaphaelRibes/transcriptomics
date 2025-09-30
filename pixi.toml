@@ -1,0 +1,177 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "transcriptomique"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks.dl_sif]
+cmd = [
+	'mkdir',
+	'-p',
+	'./containers',
+	'&&',
+	'apptainer',
+	'pull',
+	'./containers/cactus_v3.0.0.sif',
+	'docker://quay.io/comparative-genomics-toolkit/cactus:v3.0.0'
+]
+
+[tasks.all_minigraph]
+depends-on = ["trunc_minigraph", "full_minigraph"]
+cmd = "echo Scripts are running"
+
+[tasks.trunc_minigraph]
+depends-on = [ { task = "minigraph", args = ["trunc"] } ]
+cmd = "echo Running cactus-minigraph on trunc reference"
+
+[tasks.full_minigraph]
+depends-on = [ { task = "minigraph", args = ["full"] } ]
+cmd = "echo Running cactus-minigraph on full reference"
+
+[tasks.all_odgi]
+depends-on = ["trunc_odgi", "full_odgi"]
+cmd = ['echo', 'All scripts are done']
+
+[tasks.trunc_odgi]
+depends-on = [ { task = "odgi_viz", args = ["trunc"] } ]
+
+[tasks.full_odgi]
+depends-on = [ { task = "odgi_viz", args = ["full"] } ]
+
+[tasks.all_pangenome]
+depends-on = ["trunc_pangenome", "full_pangenome"]
+cmd = ['echo', 'All scripts are sent']
+
+[tasks.trunc_pangenome]
+depends-on = [ { task = "pangenome", args = ["trunc"] } ]
+
+[tasks.full_pangenome]
+depends-on = [ { task = "pangenome", args = ["full"] } ]
+
+[tasks.pangenome]
+args = ["version"]
+depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+cmd = [
+    'sbatch',
+    '--partition=sdt',
+    '--error=logs/%x-%j.err',
+    '--output=logs/%x-%j.out',
+    '--mem=30G',
+    '--cpus-per-task=12',
+    '--job-name="c-pg_{{ version }}"',
+    'cactus-pangenome',
+    './js_{{ version }}',
+    './seqfiles/{{ version }}.seq',
+    '--outDir',
+    './results/{{ version }}',
+    '--outName',
+    'pg_{{ version }}',
+    '--reference',
+    'KHV-U_{{ version }}',
+    '--stats',
+    '--vcf',
+    '--gfa',
+    '--gbz',
+    '--binariesMode', 'singularity',
+    '--containerImage', './containers/cactus_v3.0.0.sif'
+]
+
+[tasks.minigraph]
+args = ["version"]
+depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+cmd = [
+    'sbatch',
+    '--partition=sdt',
+    '--error=logs/%x-%j.err',
+    '--output=logs/%x-%j.out',
+    '--mem=30G',
+    '--cpus-per-task=12',
+    '--job-name="c-mg_{{ version }}"',
+    'cactus-minigraph',
+    './js_{{ version }}',
+    './seqfiles/{{ version }}.seq',
+    'results/pg_{{ version }}.sv.gfa.gz',
+    '--reference',
+    'KHV-U_{{ version }}',
+    '--stats',
+] 
+
+[tasks.decompress]
+args = ["version"]
+cmd = [
+	'gunzip',
+	'-kf',
+	'results/{{ version }}/pg_{{ version }}.gfa.gz'
+]
+
+[tasks.odgi_build]
+args = ["version"]
+depends-on = [ { task = "decompress", args = ["{{ version }}"] } ]
+cmd = [
+	'srun',
+	'--partition=sdt',
+	'--mem=5G',
+	'--cpus-per-task=5',
+	'--job-name="odgi_{{ version }}"',
+	'odgi',
+	'build',
+	'-g',
+	'results/{{ version }}/pg_{{ version }}.gfa',
+	'-o',
+	'results/{{ version }}/{{ version }}.og',
+	'-s',
+	'-O',
+	'-t',
+	'5'
+]
+
+[tasks.odgi_viz]
+args = ["version"]
+depends-on = [ { task = "odgi_build", args = ["{{ version }}"] } ]
+cmd = [
+	'odgi',
+	'viz',
+	'-i',
+	'results/{{ version }}/{{ version }}.og',
+	'-o',
+	'imgs/{{ version }}.png',
+	'-s',
+	"'#'"
+]
+
+[tasks.graphmap]
+args = ["version"]
+depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+cmd = [
+    'sbatch',
+    '--partition=sdt',
+    '--error=logs/%x-%j.err',
+    '--output=logs/%x-%j.out',
+    '--mem=30G',
+    '--cpus-per-task=12',
+    '--job-name="c-gm_{{ version }}"',
+    'cactus-graphmap',
+    './js_{{ version }}',
+    './seqfiles/{{ version }}.seq',
+    './results/pg_{{ version }}.sv.gfa.gz',
+    './results/{{ version }}.paf',
+    '--reference',
+    'KHV-U_{{ version }}',
+    '--stats',
+    '--outputFasta', 
+    '{{ version }}.sv.fa.gz',
+    '--binariesMode', 'singularity',
+    '--containerImage', './containers/cactus_v3.0.0.sif'] 
+
+[tasks.cleanup]
+args = ["folder"]
+cmd = "mkdir -p {{ folder }} && rm -r {{ folder }}"
+
+[tasks.clear]
+cmd = "rm -r results/trunc/* results/full/* logs/* imgs/*"
+
+[dependencies]
+cactus = { version = ">=3.0.0,<4", channel = "bioconda" }
+vg = { version = ">=1.67.0,<2", channel = "bioconda" }
+apptainer = ">=1.4.2,<2"
+odgi = { version = ">=0.9.3,<0.10", channel = "bioconda" }
