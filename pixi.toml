@@ -10,13 +10,16 @@ cmd = [
 	'-p',
 	'./containers',
 	'&&',
-	'apptainer',
-	'pull',
+	'apptainer', 'pull',
 	'./containers/cactus_v3.0.0.sif',
-	'docker://quay.io/comparative-genomics-toolkit/cactus:v3.0.0'
+	'docker://quay.io/comparative-genomics-toolkit/cactus:v3.0.0',
+	'&&',
+	'apptainer', 'pull',
+	'./containers/pggb.sif',
+	'docker://ghcr.io/pangenome/pggb:latest'
 ]
 
-[tasks.makedir]
+[tasks._makedir]
 args = ["version"]
 cmd = "mkdir -p results/{{ version }}"
 
@@ -25,42 +28,42 @@ depends-on = ["trunc_minigraph", "full_minigraph"]
 cmd = "echo Scripts are running"
 
 [tasks.trunc_minigraph]
-depends-on = [ { task = "minigraph", args = ["trunc"] } ]
+depends-on = [ { task = "_minigraph", args = ["trunc"] } ]
 cmd = "echo Running cactus-minigraph on trunc reference"
 
 [tasks.full_minigraph]
-depends-on = [ { task = "minigraph", args = ["full"] } ]
+depends-on = [ { task = "_minigraph", args = ["full"] } ]
 cmd = "echo Running cactus-minigraph on full reference"
 
-[tasks.all_odgi]
-depends-on = ["trunc_odgi", "full_odgi"]
+[tasks.all_viz]
+depends-on = ["trunc_viz", "full_viz"]
 cmd = ['echo', 'All scripts are done']
 
-[tasks.trunc_odgi]
-depends-on = [ { task = "odgi_viz", args = ["trunc"] } ]
+[tasks.trunc_viz]
+depends-on = [ { task = "_odgi_viz", args = ["trunc"] } ]
 
-[tasks.full_odgi]
-depends-on = [ { task = "odgi_viz", args = ["full"] } ]
+[tasks.full_viz]
+depends-on = [ { task = "_odgi_viz", args = ["full"] } ]
 
 [tasks.all_pangenome]
 depends-on = ["trunc_pangenome", "full_pangenome"]
 cmd = ['echo', 'All scripts are sent']
 
 [tasks.trunc_pangenome]
-depends-on = [ { task = "pangenome", args = ["trunc"] } ]
+depends-on = [ { task = "_pangenome", args = ["trunc"] } ]
 
 [tasks.full_pangenome]
-depends-on = [ { task = "pangenome", args = ["full"] } ]
+depends-on = [ { task = "_pangenome", args = ["full"] } ]
 
-[tasks.pangenome]
+[tasks._pangenome]
 args = ["version"]
-depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] }, { task = "makedir", args = [ "{{ version }}" ] } ]
+depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] }, { task = "_makedir", args = [ "{{ version }}" ] } ]
 cmd = [
     'sbatch',
     '--partition=sdt',
     '--error=logs/%x-%j.err',
     '--output=logs/%x-%j.out',
-    '--mem=30G',
+    '--mem=8G',
     '--cpus-per-task=12',
     '--job-name="c-pg_{{ version }}"',
     'cactus-pangenome',
@@ -76,19 +79,21 @@ cmd = [
     '--vcf',
     '--gfa',
     '--gbz',
+    '--odgi',
+    '--viz',
     '--binariesMode', 'singularity',
-    '--containerImage', './containers/cactus_v3.0.0.sif'
+    '--containerImage', './containers/cactus_v3.0.0.sif',
 ]
 
 [tasks.minigraph]
 args = ["version"]
-depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] } ]
 cmd = [
     'sbatch',
     '--partition=sdt',
     '--error=logs/%x-%j.err',
     '--output=logs/%x-%j.out',
-    '--mem=30G',
+    '--mem=8G',
     '--cpus-per-task=12',
     '--job-name="c-mg_{{ version }}"',
     'cactus-minigraph',
@@ -98,9 +103,10 @@ cmd = [
     '--reference',
     'KHV-U_{{ version }}',
     '--stats',
+    '--clip'
 ] 
 
-[tasks.decompress]
+[tasks._decompress]
 args = ["version"]
 cmd = [
 	'gunzip',
@@ -108,9 +114,9 @@ cmd = [
 	'results/{{ version }}/pg_{{ version }}.gfa.gz'
 ]
 
-[tasks.odgi_build]
+[tasks._odgi_build]
 args = ["version"]
-depends-on = [ { task = "decompress", args = ["{{ version }}"] } ]
+depends-on = [ { task = "_decompress", args = ["{{ version }}"] } ]
 cmd = [
 	'srun',
 	'--partition=sdt',
@@ -129,9 +135,9 @@ cmd = [
 	'5'
 ]
 
-[tasks.odgi_viz]
+[tasks._odgi_viz]
 args = ["version"]
-depends-on = [ { task = "odgi_build", args = ["{{ version }}"] } ]
+depends-on = [ { task = "_odgi_build", args = ["{{ version }}"] } ]
 cmd = [
 	'odgi',
 	'viz',
@@ -145,7 +151,7 @@ cmd = [
 
 [tasks.graphmap]
 args = ["version"]
-depends-on = [ { task = "cleanup", args = [ "js_{{ version }}" ] } ]
+depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] } ]
 cmd = [
     'sbatch',
     '--partition=sdt',
@@ -167,15 +173,44 @@ cmd = [
     '--binariesMode', 'singularity',
     '--containerImage', './containers/cactus_v3.0.0.sif'] 
 
-[tasks.cleanup]
+[tasks._cleanup]
 args = ["folder"]
 cmd = "mkdir -p {{ folder }} && rm -r {{ folder }}"
 
 [tasks.clear]
-cmd = "rm -r results/trunc/* results/full/* logs/* imgs/*"
+cmd = "touch results/trunc/a && rm -r results/trunc/* && touch results/full/a && rm -r results/full/* && touch results/pggb/a && rm -r results/pggb/* && touch logs/a && rm -r logs/*"
+
+[tasks._concatenate]
+cmd = "bash ./concatenate.sh"
+
+[tasks._run_samtools_faidx]
+depends-on = ["_concatenate"]
+cmd = "samtools faidx ./data/P90-P15_all_renamed.fasta"
+
+[tasks.pggb]
+depends-on = ["_run_samtools_faidx"]
+cmd = [
+	'srun',
+	'--partition=sdt',
+	'--mem=8G',
+	'--cpus-per-task=12',
+	'--job-name="pggb"',
+	'apptainer',
+	'exec',
+	'containers/pggb.sif',
+	'pggb',
+	'-i', './data/P90-P15_all_renamed.fasta',
+	'-o', './results/pggb/',
+	'-n', '1',
+	'--stats', '-m'
+]
+
+[tasks.export]
+cmd = "tar -czvf results.tar.gz results/"
 
 [dependencies]
 cactus = { version = ">=3.0.0,<4", channel = "bioconda" }
 vg = { version = ">=1.67.0,<2", channel = "bioconda" }
 apptainer = ">=1.4.2,<2"
 odgi = { version = ">=0.9.3,<0.10", channel = "bioconda" }
+samtools = ">=1.22.1,<2"
