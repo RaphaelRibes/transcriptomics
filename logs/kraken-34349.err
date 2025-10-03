@@ -1,0 +1,15 @@
+✨ Pixi task (_makedir): mkdir -p results/QUAST results/cactus/ results/decontaminated_assemblies results/kraken2 results/pggb/ data
+
+✨ Pixi task (run_kraken): kraken2 --unclassified-out results/kraken2/P15-6_unclassified --classified-out results/kraken2/P15-6_classified --output results/kraken2/P15-6.kraken.txt --report results/kraken2/P15-6.report.txt --db /data/tools/kraken2/kraken2_db/ /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P15_23092025/P15-6_barcode12_Veli.fastq_flye/assembly.fasta -t 14
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "en_US.UTF-8",
+	LANG = "fr_FR.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("fr_FR.UTF-8").
+Loading database information... done.
+1 sequences (0.27 Mbp) processed in 0.041s (1.5 Kseq/m, 398.67 Mbp/m).
+  1 sequences classified (100.00%)
+  0 sequences unclassified (0.00%)

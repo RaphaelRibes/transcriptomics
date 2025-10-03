@@ -1,60 +1,67 @@
 # TranscriptoBILL
-Meme principe que le cactus dans la vraie vie, quand on le touche on se pique et c'est chiant sa mere.
+Workflow we used to study the pangenome
 
 ## Prerequis
-0. Clone le git:
+0. Clone the git:
 ```sh
 git clone https://gitlab.etu.umontpellier.fr/RaphaelRibes/transcriptomics.git
 ```
 
-0. (Recommande) Vider les logs:
+0. (Recommanded) Empty the logs:
 ```sh
 pixi run clear
 ```
 
-1. Installer pixi:
+1. Install pixi:
 ```sh
 curl -fsSL https://pixi.sh/install.sh | sh
 ```
 
-2. Installer l'environement:
+1.1 (Optionnal) Enable autocompletion with pixi:
+```sh
+eval "$(pixi completion --shell bash)"
+```
+
+2. Install the environement:
 ```sh
 pixi install
 ```
 
 
-## Comment ca marche ?
-1. Installer l'image sif:
+## What do I do ?
+1. Install the sif images:
 ```sh
 pixi run 1_dl_sif
 ```
-2. Faire tourner Kraken2:
+2. Run `kraken2`:
 ```sh
 pixi run 2_all_kraken
 ```
 
-3. Retirer la conta une fois que tout les jobs kraken soit fini
+3. Remove the contamination AFTER the `kraken2` jobs are done (check with `squeue`):
 ```sh
 pixi run 3_apply_kraken
 ```
-4. Faire tourner ragtag (scaffolding)
+4. Run ragtag (scaffolding):
 ```sh
 pixi run 4_scaffold
 ```
 
-5. Faire tourner le pipeline cactus-pangenome:
+5. Run `cactus-pangenome`:
 ```sh
 pixi run 5_all_pangenome raw
-pixi run 5_all_pangenome ragtag
+pixi run 5_all_pangenome raw
 ```
 
-6. Pendant que cactus tourne, faire tounrer pggb (attention lui tourne en srun):
+6. While it's running, run `pggb` (beware this one is in `srun`):
 ```sh
-pixi run 6_pggb raw
-pixi run 6_pggb ragtag
+pixi run 6_pggb raw trunc
+pixi run 6_pggb raw full
+pixi run 6_pggb ragtag trunc
+pixi run 6_pggb ragtag full
 ```
 
-7. Faire tourner QUAST
+7. Run `QUAST`:
 ```
 pixi run 7_all_quast
 ```

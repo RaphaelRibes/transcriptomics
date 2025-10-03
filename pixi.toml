@@ -187,28 +187,28 @@ cmd = "mkdir -p {{ folder }} && rm -r {{ folder }}"
 cmd = "touch results/trunc/a && rm -r results/trunc/* && touch results/full/a && rm -r results/full/* && touch results/pggb/a && rm -r results/pggb/* && touch logs/a && rm -r logs/*"
 
 [tasks._concatenate]
-cmd = "bash ./scripts/concatenate.sh"
+cmd = 'bash ./scripts/concatenate.sh raw noref && bash ./scripts/concatenate.sh raw trunc && bash ./scripts/concatenate.sh raw full && bash ./scripts/concatenate.sh ragtag noref && bash ./scripts/concatenate.sh ragtag trunc && ./scripts/concatenate.sh ragtag full'
 
 [tasks._run_samtools_faidx]
-args = ["scaffold"]
+args = ["scaffold", "version"]
 depends-on = ["_concatenate"]
-cmd = "samtools faidx ./data/P90-P15_{{ scaffold }}_renamed.fasta"
+cmd = "samtools faidx ./data/P90-P15_{{ scaffold }}_{{ version }}_renamed.fasta"
 
 [tasks.6_pggb]
-args = ["scaffold"]
-depends-on = ["_makedir", { task = "_run_samtools_faidx", args = ["{{ scaffold }}"] }]
+args = ["scaffold", "version"]
+depends-on = ["_makedir", { task = "_run_samtools_faidx", args = ["{{ scaffold }}", "{{ version }}"] }]
 cmd = [
 	'srun',
 	'--partition=sdt',
 	'--mem=8G',
 	'--cpus-per-task=12',
-	'--job-name="pggb"',
+	'--job-name="pggb_{{ scaffold }}_{{ version }}"',
 	'apptainer',
 	'exec',
 	'containers/pggb.sif',
 	'pggb',
-	'-i', './data/P90-P15_{{ scaffold }}_renamed.fasta',
-	'-o', './results/pggb/{{ scaffold }}/',
+	'-i', './data/P90-P15_{{ scaffold }}_{{ version }}_renamed.fasta',
+	'-o', './results/pggb/{{ scaffold }}_{{ version }}/',
 	'-n', '1',
 	'--stats', '-m'
 ]

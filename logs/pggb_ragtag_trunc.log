@@ -1,0 +1,235 @@
+INFO:    fuse2fs not found, will not be able to mount EXT3 filesystems
+[pggb] warning: there are sequence names (like 'P90-1_DQ657948.1_RagTag') that do not match the Pangenome Sequence Naming (PanSN).
+[pggb] Running single all-vs-all mapping for 11 sequences
+[wfmash] Performing all-vs-all mapping including self mappings.
+[wfmash] Parameters: k=15, w=19, s=1000 (split), l=3000, c=2000, P=50000, S=100000,10000,100000, n=1, p=90%, t=16, b=4000000000
+[wfmash] Filters: skip-self, hg(Δ=0,conf=1), mode=1 (1=map,2=1-to-1,3=none)
+[wfmash] Output: /dev/stdout
+[wfmash] MashMap v3.5.0
+[wfmash::mashmap] 11 queries (1636766bp) in 11 groups (≈148797bp/group)
+[wfmash::mashmap] 11 targets (1636766bp) in 11 groups (≈148797bp/group)
+[wfmash::mashmap] Processing 1 target subsets (≈1636766bp/subset)
+[wfmash::mashmap] Processing subset 1/1 (mapping)
+[wfmash::mashmap] indexing [0.0% complete, 0/100 units, 0s elapsed]
+WARNING, skch::Sketch::build, skipping short sequence: P90-2_contig_3 (length: 739)
+WARNING, skch::Sketch::build, skipping short sequence: P15-1_contig_2 (length: 581)
+WARNING, skch::Sketch::build, skipping short sequence: P15-1_contig_4 (length: 847)
+[wfmash::mashmap] indexing [100.0% complete, 100/100 units, 0s elapsed]
+[wfmash::mashmap] Processed 8 sequences (3 skipped, 1636766 total bp), 5635 unique hashes, 36911 windows
+[wfmash::mashmap] Filtered 25449/62360 k-mers occurring > 12 times (target: 0.02%)
+[wfmash::mashmap] reference index computed in 0.2s
+[wfmash::mashmap] building index data structures...
+[wfmash::mashmap] mapping [0.0% complete, 0/1636766 units, 0s elapsed]
+[wfmash::mashmap] mapping [81.3% complete, 1330000/1636766 units, 0s elapsed]
+[wfmash::mashmap] mapping finishing...
+[wfmash::mashmap] mapping [100.0% complete, 1636766/1636766 units, 0s elapsed]
+[wfmash::mashmap] mapping completed.
+[wfmash::mashmap] Mapped query in 0.3s, results saved to: /dev/stdout
+wfmash -s 1000 -l 3000 -p 90 -n 1 -k 15 -F 0.0002 -Y # -t 16 --tmp-base ./results/pggb/ragtag_trunc/ ./data/P90-P15_ragtag_trunc_renamed.fasta --lower-triangular --hg-filter 1.0,0,99.9 --approx-mapping -b 4G
+0.99s user 0.05s system 312% cpu 0.33s total 20044Kb max memory
+[wfmash] Performing all-vs-all mapping including self mappings.
+[wfmash] Parameters: k=15, w=19, s=1000 (split), l=3000, c=2000, P=50000, S=100000,10000,100000, n=1, p=90%, t=16, b=4000000000
+[wfmash] Filters: skip-self, hg(Δ=0,conf=1), mode=1 (1=map,2=1-to-1,3=none)
+[wfmash] Output: ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.mappings.wfmash.paf
+[wfmash::align] Reference = [./data/P90-P15_ragtag_trunc_renamed.fasta]
+[wfmash::align] Query = [./data/P90-P15_ragtag_trunc_renamed.fasta]
+[wfmash::align] Mapping file = ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.mappings.wfmash.paf
+[wfmash::align] Alignment identity cutoff = 0.00%
+[wfmash::align] Alignment output file = /dev/stdout
+[wfmash::align] Alignment scoring: [mismatch, gap1(o,e), gap2(o,e)[] = [5, 8, 2, 24, 1]
+[wfmash::align] Successfully loaded thread-safe FASTA indices
+[wfmash::align] time spent loading the reference index: 0.00 sec
+[wfmash::align] Found 101 mapping records for alignment (4106292 query bp, 4242843 target bp)
+[wfmash::align] aligning [3.6% complete, 146880/4106292 units, 0s elapsed]
+[wfmash::align] aligning finishing...
+[wfmash::align] aligning [100.0% complete, 4106292/4106292 units, 0s elapsed]
+[wfmash::align] aligning completed.
+[wfmash::align] total aligned records = 101, total aligned bp = 4106292, completed in 0 seconds
+[wfmash::align] time spent computing the alignment: 0.9 sec
+[wfmash::align] alignment results saved in: /dev/stdout
+wfmash -s 1000 -l 3000 -p 90 -n 1 -k 15 -F 0.0002 -Y # -t 16 --tmp-base ./results/pggb/ragtag_trunc/ ./data/P90-P15_ragtag_trunc_renamed.fasta --lower-triangular --hg-filter 1.0,0,99.9 -b 4G -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.mappings.wfmash.paf
+8.00s user 0.77s system 941% cpu 0.93s total 367996Kb max memory
+[seqwish::seqidx] 0.004 indexing sequences
+[seqwish::seqidx] 0.074 index built
+[seqwish::alignments] 0.074 processing alignments
+[seqwish::alignments] 0.116 indexing
+[seqwish::alignments] 0.128 index built
+[seqwish::transclosure] 0.135 computing transitive closures
+[seqwish::transclosure] 0.147 0.00% 0-1636766 overlap_collect
+[seqwish::transclosure] 0.424 0.00% 0-1636766 rank_build
+[seqwish::transclosure] 0.459 0.00% 0-1636766 parallel_union_find
+[seqwish::transclosure] 0.684 0.00% 0-1636766 dset_write
+[seqwish::transclosure] 0.707 0.00% 0-1636766 dset_compression
+[seqwish::transclosure] 0.734 0.00% 0-1636766 dset_sort
+[seqwish::transclosure] 0.745 0.00% 0-1636766 dset_invert
+[seqwish::transclosure] 0.766 0.00% 0-1636766 graph_emission
+[seqwish::transclosure] 1.078 100.00% building node_iitree and path_iitree indexes
+[seqwish::transclosure] 1.087 100.00% done
+[seqwish::transclosure] 1.087 done with transitive closures
+[seqwish::compact] 1.087 compacting nodes
+[seqwish::compact] 1.090 done compacting
+[seqwish::compact] 1.091 built node index
+[seqwish::links] 1.091 finding graph links
+[seqwish::links] 1.101 links derived
+[seqwish::gfa] 1.101 writing graph
+[seqwish::gfa] 1.219 done
+seqwish -s ./data/P90-P15_ragtag_trunc_renamed.fasta -p ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.alignments.wfmash.paf -k 23 -f 0 -g ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa -B 10M -t 16 --temp-dir ./results/pggb/ragtag_trunc/ -P
+2.28s user 0.51s system 226% cpu 1.23s total 216272Kb max memory
+[smoothxg::(1-2)::main] loading graph
+[smoothxg::(1-2)::main] prepping graph for smoothing
+[odgi::gfa_to_handle] building nodes: 100.00% @ 1.55e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building edges: 100.00% @ 2.30e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::prep] building path index
+[smoothxg::(1-2)::prep] path_sgd_zipf_space_max: 100
+[smoothxg::(1-2)::prep] path_sgd_zipf_max_number_of_distributions: 101
+[smoothxg::(1-2)::prep] sorting graph
+[odgi::path_linear_sgd] 1D path-guided SGD:  0.00% @ 0.00e+00 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00[odgi::path_linear_sgd] calculating linear SGD schedule (2.21e-06 1.00e+00 100 0 1.00e-02)
+[odgi::path_linear_sgd] calculating zetas for 102 zipf distributions
+[odgi::path_linear_sgd] 1D path-guided SGD: 100.00% @ 7.94e+05 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] grooming: 100.00% @ 1.55e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] organizing handles: 100.00% @ 1.55e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] flipped 17 handles
+[odgi::topological_order] sorting nodes: 100.00% @ 1.55e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::prep] chopping graph to 100
+[odgi::chop] 252 node(s) to chop.
+[smoothxg::(1-2)::prep] writing graph ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa.prep.0.gfa
+[smoothxg::(1-2)::main] building xg index
+[smoothxg::(1-2)::smoothable_blocks] computing blocks for 3374 handles: 100.00% @ 6.74e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::break_and_split_blocks] cutting blocks that contain sequences longer than max-poa-length (1400) and depth >= 0
+[smoothxg::(1-2)::break_and_split_blocks] splitting 2821 blocks at identity 0.900 (WFA-based clustering) and at estimated-identity 0.900 (mash-based clustering)
+[smoothxg::(1-2)::break_and_split_blocks] cutting and splitting 2821 blocks: 100.00% @ 5.64e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::break_and_split_blocks] cut 0 blocks of which 0 had repeats
+[smoothxg::(1-2)::break_and_split_blocks] split 0 blocks
+[smoothxg::(1-2)::smooth_and_lace] applying local SPOA to 2821 blocks: 100.00% @ 3.52e+02 bp/s elapsed: 00:00:00:08 remain: 00:00:00:00
+[smoothxg::(1-2)::smooth_and_lace] flipping 0 block graphs
+[smoothxg::(1-2)::smooth_and_lace] indexing sequences
+[smoothxg::(1-2)::smooth_and_lace] sorting path fragments
+[smoothxg::(1-2)::smooth_and_lace] sorted 17032 path fragments
+[smoothxg::(1-2)::smooth_and_lace] loading 2821 graph blocks: 100.00% @ 5.64e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::smooth_and_lace] adding nodes and edges from 2821 graphs: 100.00% @ 5.64e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::smooth_and_lace] embedding 17032 path fragments: 100.00% @ 3.40e+04 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::smooth_and_lace] validating 11 path sequences: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::smooth_and_lace] walking edges in 11 paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(1-2)::main] unchopping smoothed graph
+[odgi::unchop] unchopped 3143 nodes into 300 new nodes.
+[smoothxg::(1-2)::main] smoothed graph length 297112bp in 1040 nodes
+[smoothxg::(1-2)::main] writing smoothed graph to ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa.smooth.0.gfa
+[smoothxg::(2-2)::main] loading graph
+[smoothxg::(2-2)::main] prepping graph for smoothing
+[odgi::gfa_to_handle] building nodes: 100.00% @ 2.08e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building edges: 100.00% @ 2.91e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::prep] building path index
+[smoothxg::(2-2)::prep] path_sgd_zipf_space_max: 100
+[smoothxg::(2-2)::prep] path_sgd_zipf_max_number_of_distributions: 101
+[smoothxg::(2-2)::prep] sorting graph
+[odgi::path_linear_sgd] 1D path-guided SGD:  0.00% @ 0.00e+00 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00[odgi::path_linear_sgd] calculating linear SGD schedule (1.95e-06 1.00e+00 100 0 1.00e-02)
+[odgi::path_linear_sgd] calculating zetas for 102 zipf distributions
+[odgi::path_linear_sgd] 1D path-guided SGD: 100.00% @ 8.38e+05 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] grooming: 100.00% @ 2.08e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] organizing handles: 100.00% @ 2.08e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] flipped 0 handles
+[odgi::topological_order] sorting nodes: 100.00% @ 2.08e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::prep] chopping graph to 100
+[odgi::chop] 277 node(s) to chop.
+[smoothxg::(2-2)::prep] writing graph ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa.smooth.0.gfa.prep.1.gfa
+[smoothxg::(2-2)::main] building xg index
+[smoothxg::(2-2)::smoothable_blocks] computing blocks for 3785 handles: 100.00% @ 7.57e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::break_and_split_blocks] cutting blocks that contain sequences longer than max-poa-length (2200) and depth >= 0
+[smoothxg::(2-2)::break_and_split_blocks] splitting 2553 blocks at identity 0.900 (WFA-based clustering) and at estimated-identity 0.900 (mash-based clustering)
+[smoothxg::(2-2)::break_and_split_blocks] cutting and splitting 2553 blocks: 100.00% @ 5.10e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::break_and_split_blocks] cut 0 blocks of which 0 had repeats
+[smoothxg::(2-2)::break_and_split_blocks] split 0 blocks
+[smoothxg::(2-2)::smooth_and_lace] applying local SPOA to 2553 blocks: 100.00% @ 3.40e+02 bp/s elapsed: 00:00:00:07 remain: 00:00:00:00
+[smoothxg::(2-2)::smooth_and_lace] flipping 0 block graphs
+[smoothxg::(2-2)::smooth_and_lace] indexing sequences
+[smoothxg::(2-2)::smooth_and_lace] sorting path fragments
+[smoothxg::(2-2)::smooth_and_lace] sorted 15038 path fragments
+[smoothxg::(2-2)::smooth_and_lace] loading 2553 graph blocks: 100.00% @ 5.10e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::smooth_and_lace] adding nodes and edges from 2553 graphs: 100.00% @ 5.10e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::smooth_and_lace] embedding 15038 path fragments: 100.00% @ 3.01e+04 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::smooth_and_lace] validating 11 path sequences: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::smooth_and_lace] walking edges in 11 paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[smoothxg::(2-2)::main] unchopping smoothed graph
+[odgi::unchop] unchopped 2543 nodes into 242 new nodes.
+[smoothxg::(2-2)::main] smoothed graph length 297372bp in 984 nodes
+[smoothxg::(2-2)::main] writing smoothed graph to ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.gfa
+smoothxg -t 16 -T 16 -g ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa -r 1 --base ./results/pggb/ragtag_trunc/ --chop-to 100 -I .9000 -R 0 -j 0 -e 0 -l 700,1100 -p 1,4,6,2,26,1 -O 0.001 -Y 100 -d 0 -D 0 -Q Consensus_ -V -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.gfa
+156.46s user 26.96s system 567% cpu 32.33s total 416744Kb max memory
+[2025-10-03T15:22:39Z INFO  gfaffix] running gfaffix on 16 threads
+[2025-10-03T15:22:39Z INFO  gfaffix] loading graph from ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.gfa
+[2025-10-03T15:22:39Z INFO  gfaffix] constructing handle graph
+[2025-10-03T15:22:39Z INFO  gfaffix] handlegraph has 984 nodes and 1382 edges
+[2025-10-03T15:22:39Z INFO  gfaffix] storing length of original nodes for bookkeeping
+[2025-10-03T15:22:39Z INFO  gfaffix] identifying walk-preserving shared affixes
+[2025-10-03T15:22:39Z INFO  gfaffix] found and collapsed 52 shared prefixes, 26 of which are overlapping, and 11 of which are bubbles
+[2025-10-03T15:22:39Z INFO  gfaffix] identifying walk-preserving blunt ends
+[2025-10-03T15:22:39Z INFO  gfaffix] found and collapsed 0 blunt ends
+[2025-10-03T15:22:39Z INFO  gfaffix] expand transformation table
+[2025-10-03T15:22:39Z INFO  gfaffix] writing refined graph to ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.fix.gfa
+[2025-10-03T15:22:39Z INFO  gfaffix] transforming paths+walks
+[2025-10-03T15:22:39Z INFO  gfaffix] done
+gfaffix ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.gfa -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.fix.gfa --threads 16
+0.05s user 0.01s system 124% cpu 0.04s total 5676Kb max memory
+pigz
+0.00s user 0.00s system 6% cpu 0.04s total 1960Kb max memory
+[odgi::gfa_to_handle] building nodes: 100.00% @ 1.95e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building edges: 100.00% @ 2.72e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+odgi build -t 16 -P -g ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.fix.gfa -o - -O
+0.10s user 0.02s system 8% cpu 1.54s total 44872Kb max memory
+[odgi::unchop] unchopped 56 nodes into 22 new nodes.
+odgi unchop -P -t 16 -i - -o -
+0.21s user 0.11s system 19% cpu 1.63s total 64212Kb max memory
+path_sgd_zipf_space_max: 100
+path_sgd_zipf_max_number_of_distributions: 101
+[odgi::path_linear_sgd] 1D path-guided SGD:  0.00% @ 0.00e+00 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00[odgi::path_linear_sgd] calculating linear SGD schedule (2.32e-06 1.00e+00 100 0 1.00e-02)
+[odgi::path_linear_sgd] calculating zetas for 102 zipf distributions
+[odgi::path_linear_sgd] 1D path-guided SGD: 100.00% @ 7.65e+05 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] grooming: 100.00% @ 1.88e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] organizing handles: 100.00% @ 1.88e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::groom] flipped 0 handles
+[odgi::topological_order] sorting nodes: 100.00% @ 1.88e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+odgi sort -P -p Ygs --temp-dir ./results/pggb/ragtag_trunc/ -t 16 -i - -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og
+2.12s user 0.15s system 55% cpu 4.09s total 130412Kb max memory
+odgi view -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -g
+0.02s user 0.00s system 84% cpu 0.03s total 16936Kb max memory
+[odgi::gfa_to_handle] building nodes: 100.00% @ 1.55e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building edges: 100.00% @ 2.30e+03 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+[odgi::gfa_to_handle] building paths: 100.00% @ 2.20e+01 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+odgi build -t 16 -P -g ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.gfa -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.seqwish.og
+0.10s user 0.01s system 7% cpu 1.53s total 45208Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_multiqc.png -x 1500 -y 500 -a 10 -I Consensus_
+0.38s user 0.00s system 99% cpu 0.39s total 28380Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_pos_multiqc.png -x 1500 -y 500 -a 10 -u -d -I Consensus_
+1.39s user 0.01s system 99% cpu 1.40s total 29448Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_depth_multiqc.png -x 1500 -y 500 -a 10 -m -I Consensus_
+1.39s user 0.00s system 99% cpu 1.40s total 26424Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_inv_multiqc.png -x 1500 -y 500 -a 10 -z -I Consensus_
+1.39s user 0.00s system 99% cpu 1.40s total 26148Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_O_multiqc.png -x 1500 -y 500 -a 10 -O -I Consensus_
+1.11s user 0.00s system 99% cpu 1.12s total 24896Kb max memory
+odgi viz -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.viz_uncalled_multiqc.png -x 1500 -y 500 -a 10 -N -I Consensus_
+1.33s user 0.00s system 99% cpu 1.34s total 26244Kb max memory
+[odgi::path_linear_sgd_layout] 2D path-guided SGD: 100.00% @ 2.30e+06 bp/s elapsed: 00:00:00:00 remain: 00:00:00:00
+odgi layout -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -o ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay -T ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay.tsv -t 16 --temp-dir ./results/pggb/ragtag_trunc/ -P
+5.45s user 0.06s system 571% cpu 0.96s total 134620Kb max memory
+odgi draw -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -c ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay -p ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay.draw.png -H 1000
+0.55s user 0.00s system 99% cpu 0.55s total 26856Kb max memory
+odgi draw -i ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og -c ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay -p ./results/pggb/ragtag_trunc//P90-P15_ragtag_trunc_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.og.lay.draw_multiqc.png -C -w 20 -H 1000
+0.73s user 0.00s system 99% cpu 0.73s total 29692Kb max memory
+
+/// MultiQC 🔍 v1.22.2
+
+            config | Loading config settings from: results/pggb/ragtag_trunc/multiqc_config.yaml
+     update_config | Not cleaning sample names
+     version_check | MultiQC Version v1.31 now available!
+       file_search | Search path: /students/HAM2BIF/raphael.ribes/transcriptomique/results/pggb/ragtag_trunc
+
+              odgi | Found 2 reports
+     write_results | Data        : results/pggb/ragtag_trunc/multiqc_data
+     write_results | Report      : results/pggb/ragtag_trunc/multiqc_report.html
+           multiqc | MultiQC complete
+multiqc ./results/pggb/ragtag_trunc/ -s -o ./results/pggb/ragtag_trunc/ -c ./results/pggb/ragtag_trunc//multiqc_config.yaml
+3.59s user 0.28s system 154% cpu 2.50s total 124080Kb max memory
