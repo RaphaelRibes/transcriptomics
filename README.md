@@ -26,17 +26,37 @@ pixi install
 ## Comment ca marche ?
 1. Installer l'image sif:
 ```sh
-pixi run dl_sif
+pixi run 1_dl_sif
 ```
-
-2. Faire tourner la pipeline:
+2. Faire tourner Kraken2:
 ```sh
-pixi run all_pangenome
+pixi run 2_all_kraken
 ```
 
-3. Faire touner pggb:
+3. Retirer la conta une fois que tout les jobs kraken soit fini
 ```sh
-pixi run pggb
+pixi run 3_apply_kraken
+```
+4. Faire tourner ragtag (scaffolding)
+```sh
+pixi run 4_scaffold
 ```
 
-Tada ! (3 jours de galere j'ai envie de me foutre en l'air)
+5. Faire tourner le pipeline cactus-pangenome:
+```sh
+pixi run 5_all_pangenome raw
+pixi run 5_all_pangenome ragtag
+```
+
+6. Pendant que cactus tourne, faire tounrer pggb (attention lui tourne en srun):
+```sh
+pixi run 6_pggb raw
+pixi run 6_pggb ragtag
+```
+
+7. Faire tourner QUAST
+```
+pixi run 7_all_quast
+```
+
+Tada ! (4 jours de galere j'ai envie de me foutre en l'air)

@@ -4,7 +4,7 @@ name = "transcriptomique"
 platforms = ["linux-64"]
 version = "0.1.0"
 
-[tasks.dl_sif]
+[tasks.1_dl_sif]
 cmd = [
 	'mkdir',
 	'-p',
@@ -20,57 +20,61 @@ cmd = [
 ]
 
 [tasks._makedir]
-args = ["version"]
-cmd = "mkdir -p results/{{ version }}"
+cmd = "mkdir -p results/QUAST results/cactus/ results/decontaminated_assemblies results/kraken2 results/pggb/ data"
 
-[tasks.all_minigraph]
-depends-on = ["trunc_minigraph", "full_minigraph"]
-cmd = "echo Scripts are running"
+############### We don't use this anymore #####################
+#[tasks.all_minigraph]
+#depends-on = ["_makedir", "trunc_minigraph", "full_minigraph"]
+#cmd = "echo Scripts are running"
+#
+#[tasks.trunc_minigraph]
+#depends-on = [ { task = "_minigraph", args = ["trunc"] } ]
+#cmd = "echo Running cactus-minigraph on trunc reference"
+#
+#[tasks.full_minigraph]
+#depends-on = [ { task = "_minigraph", args = ["full"] } ]
+#cmd = "echo Running cactus-minigraph on full reference"
+#
+#[tasks.all_viz]
+#depends-on = ["trunc_viz", "full_viz"]
+#cmd = ['echo', 'All scripts are done']
+#
+#[tasks.trunc_viz]
+#depends-on = [ { task = "_odgi_viz", args = ["trunc"] } ]
+#
+#[tasks.full_viz]
+#depends-on = [ { task = "_odgi_viz", args = ["full"] } ]
+#########################################################
 
-[tasks.trunc_minigraph]
-depends-on = [ { task = "_minigraph", args = ["trunc"] } ]
-cmd = "echo Running cactus-minigraph on trunc reference"
-
-[tasks.full_minigraph]
-depends-on = [ { task = "_minigraph", args = ["full"] } ]
-cmd = "echo Running cactus-minigraph on full reference"
-
-[tasks.all_viz]
-depends-on = ["trunc_viz", "full_viz"]
-cmd = ['echo', 'All scripts are done']
-
-[tasks.trunc_viz]
-depends-on = [ { task = "_odgi_viz", args = ["trunc"] } ]
-
-[tasks.full_viz]
-depends-on = [ { task = "_odgi_viz", args = ["full"] } ]
-
-[tasks.all_pangenome]
-depends-on = ["trunc_pangenome", "full_pangenome"]
+[tasks.5_all_pangenome]
+args = ["scaffold"]
+depends-on = ["_makedir", { task = "trunc_pangenome", args = [ "{{ scaffold }}" ] }, { task = "full_pangenome", args = [ "{{ scaffold }}" ] }]
 cmd = ['echo', 'All scripts are sent']
 
 [tasks.trunc_pangenome]
-depends-on = [ { task = "_pangenome", args = ["trunc"] } ]
+args = ["scaffold"]
+depends-on = [ { task = "_pangenome", args = ["trunc", "{{ scaffold }}"] } ]
 
 [tasks.full_pangenome]
-depends-on = [ { task = "_pangenome", args = ["full"] } ]
+args = ["scaffold"]
+depends-on = [ { task = "_pangenome", args = ["full", "{{ scaffold }}"] } ]
 
 [tasks._pangenome]
-args = ["version"]
-depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] }, { task = "_makedir", args = [ "{{ version }}" ] } ]
+args = ["version", "scaffold"]
+depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}_{{ scaffold }}" ] }, { task = "_makedir", args = [ "{{ version }}" ] } ]
 cmd = [
     'sbatch',
     '--partition=sdt',
     '--error=logs/%x-%j.err',
     '--output=logs/%x-%j.out',
-    '--mem=8G',
-    '--cpus-per-task=12',
-    '--job-name="c-pg_{{ version }}"',
+    '--mem=30G',
+    '--cpus-per-task=14',
+    '--job-name="c-pg_{{ version }}_{{ scaffold }}"',
     'cactus-pangenome',
-    './js_{{ version }}',
-    './seqfiles/{{ version }}.seq',
+    './js_{{ version }}_{{ scaffold }}',
+    './seqfiles/{{ version }}_{{ scaffold }}.seq',
     '--outDir',
-    './results/{{ version }}',
+    './results/cactus/{{ version }}_{{ scaffold }}',
     '--outName',
     'pg_{{ version }}',
     '--reference',
@@ -85,26 +89,28 @@ cmd = [
     '--containerImage', './containers/cactus_v3.0.0.sif',
 ]
 
-[tasks.minigraph]
-args = ["version"]
-depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] } ]
-cmd = [
-    'sbatch',
-    '--partition=sdt',
-    '--error=logs/%x-%j.err',
-    '--output=logs/%x-%j.out',
-    '--mem=8G',
-    '--cpus-per-task=12',
-    '--job-name="c-mg_{{ version }}"',
-    'cactus-minigraph',
-    './js_{{ version }}',
-    './seqfiles/{{ version }}.seq',
-    'results/pg_{{ version }}.sv.gfa.gz',
-    '--reference',
-    'KHV-U_{{ version }}',
-    '--stats',
-    '--clip'
-] 
+############### We don't use this anymore #####################
+#[tasks.minigraph]
+#args = ["version"]
+#depends-on = [ { task = "_cleanup", args = [ "js_{{ version }}" ] } ]
+#cmd = [
+#    'sbatch',
+#    '--partition=sdt',
+#    '--error=logs/%x-%j.err',
+#    '--output=logs/%x-%j.out',
+#    '--mem=8G',
+#    '--cpus-per-task=12',
+#    '--job-name="c-mg_{{ version }}"',
+#    'cactus-minigraph',
+#    './js_{{ version }}',
+#    './seqfiles/{{ version }}.seq',
+#    'results/cactus/minigraph/pg_{{ version }}.sv.gfa.gz',
+#    '--reference',
+#    'KHV-U_{{ version }}',
+#    '--stats',
+#    '--clip'
+#] 
+#########################################################
 
 [tasks._decompress]
 args = ["version"]
@@ -181,14 +187,16 @@ cmd = "mkdir -p {{ folder }} && rm -r {{ folder }}"
 cmd = "touch results/trunc/a && rm -r results/trunc/* && touch results/full/a && rm -r results/full/* && touch results/pggb/a && rm -r results/pggb/* && touch logs/a && rm -r logs/*"
 
 [tasks._concatenate]
-cmd = "bash ./concatenate.sh"
+cmd = "bash ./scripts/concatenate.sh"
 
 [tasks._run_samtools_faidx]
+args = ["scaffold"]
 depends-on = ["_concatenate"]
-cmd = "samtools faidx ./data/P90-P15_all_renamed.fasta"
+cmd = "samtools faidx ./data/P90-P15_{{ scaffold }}_renamed.fasta"
 
-[tasks.pggb]
-depends-on = ["_run_samtools_faidx"]
+[tasks.6_pggb]
+args = ["scaffold"]
+depends-on = ["_makedir", { task = "_run_samtools_faidx", args = ["{{ scaffold }}"] }]
 cmd = [
 	'srun',
 	'--partition=sdt',
@@ -199,14 +207,45 @@ cmd = [
 	'exec',
 	'containers/pggb.sif',
 	'pggb',
-	'-i', './data/P90-P15_all_renamed.fasta',
-	'-o', './results/pggb/',
+	'-i', './data/P90-P15_{{ scaffold }}_renamed.fasta',
+	'-o', './results/pggb/{{ scaffold }}/',
 	'-n', '1',
 	'--stats', '-m'
 ]
 
+[tasks.run_kraken]
+depends-on = ["_makedir"]
+args = ["path", "sample"]
+cmd = [
+	'kraken2',
+	'--unclassified-out', 'results/kraken2/{{ sample }}_unclassified',
+	'--classified-out', 'results/kraken2/{{ sample }}_classified',
+	'--output', 'results/kraken2/{{ sample }}.kraken.txt',
+	'--report', 'results/kraken2/{{ sample }}.report.txt',
+	'--db', '/data/tools/kraken2/kraken2_db/', 
+	'{{ path }}', '-t', '14'
+]
+
+[tasks.2_all_kraken]
+cmd = "bash ./scripts/kraken.sh"
+
+[tasks.3_apply_kraken]
+cmd = "bash ./scripts/filter_contigs.sh"
+
 [tasks.export]
 cmd = "tar -czvf results.tar.gz results/"
+
+[tasks.7_all_quast]
+depends-on = ["_quast_clean", "_quast_dirty"]
+
+[tasks._quast_clean]
+cmd = "quast /students/HAM2BIF/raphael.ribes/transcriptomique/results/decontaminated_assemblies/P15* -o /students/HAM2BIF/raphael.ribes/transcriptomique/results/QUAST/P15_clean && quast /students/HAM2BIF/raphael.ribes/transcriptomique/results/decontaminated_assemblies/P90* -o /students/HAM2BIF/raphael.ribes/transcriptomique/results/QUAST/P90_clean"
+
+[tasks._quast_dirty]
+cmd = "quast /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P15_23092025/P15-1_barcode11_Veli.fastq_flye/assembly.fasta /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P15_23092025/P15-6_barcode12_Veli.fastq_flye/assembly.fasta -o /students/HAM2BIF/raphael.ribes/transcriptomique/results/QUAST/P15_dirty && quast /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P90_23092025/P90-1_merged.fastq_flye/assembly.fasta /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P90_23092025/P90-2_merged.fastq_flye/assembly.fasta /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assembly_P90_23092025/P90-6_merged.fastq_flye/assembly.fasta -o /students/HAM2BIF/raphael.ribes/transcriptomique/results/QUAST/P90_dirty"
+
+[tasks.4_scaffold]
+cmd = "./scripts/scaffolding.sh"
 
 [dependencies]
 cactus = { version = ">=3.0.0,<4", channel = "bioconda" }
@@ -214,3 +253,8 @@ vg = { version = ">=1.67.0,<2", channel = "bioconda" }
 apptainer = ">=1.4.2,<2"
 odgi = { version = ">=0.9.3,<0.10", channel = "bioconda" }
 samtools = ">=1.22.1,<2"
+seqtk = ">=1.5,<2"
+multiqc = { version = ">=1.31,<2", channel = "bioconda" }
+kraken2 = { version = ">=2.1.6,<3", channel = "bioconda" }
+quast = { version = ">=5.3.0,<6", channel = "bioconda" }
+ragtag = ">=2.1.0,<3"
