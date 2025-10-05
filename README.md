@@ -66,4 +66,9 @@ pixi run 6_pggb ragtag full
 pixi run 7_all_quast
 ```
 
-Tada ! (4 jours de galere j'ai envie de me foutre en l'air)
+8. Run `bandage` for visualisation:
+```sh
+pixi run 8_visualization
+```
+
+Tada ! (5 jours de galere j'ai envie de me foutre en l'air)

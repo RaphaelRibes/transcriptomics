@@ -20,7 +20,7 @@ cmd = [
 ]
 
 [tasks._makedir]
-cmd = "mkdir -p results/QUAST results/cactus/ results/decontaminated_assemblies results/kraken2 results/pggb/ data"
+cmd = "mkdir -p results/QUAST results/cactus/ results/decontaminated_assemblies results/kraken2 results/pggb results/imgs data"
 
 ############### We don't use this anymore #####################
 #[tasks.all_minigraph]
@@ -233,7 +233,7 @@ cmd = "bash ./scripts/kraken.sh"
 cmd = "bash ./scripts/filter_contigs.sh"
 
 [tasks.export]
-cmd = "tar -czvf results.tar.gz results/"
+cmd = "tar -czvf results.tar.gz results/ && tar -czvf logs.tar.gz logs/"
 
 [tasks.7_all_quast]
 depends-on = ["_quast_clean", "_quast_dirty"]
@@ -246,6 +246,28 @@ cmd = "quast /students/BILL/Analyse_2022-2025_newbasecall/Data_Assemblies/Assemb
 
 [tasks.4_scaffold]
 cmd = "./scripts/scaffolding.sh"
+
+[tasks.8_visualization]
+depends-on = [
+	{ task = "_viz_pggb", args = ["trunc", "raw"] }, 
+	{ task = "_viz_pggb", args = ["full", "raw"] },
+	{ task = "_viz_pggb", args = ["noref", "raw"] },
+	{ task = "_viz_pggb", args = ["trunc", "ragtag"] },
+        { task = "_viz_pggb", args = ["full", "ragtag"] },
+        { task = "_viz_pggb", args = ["noref", "ragtag"] },
+	{ task = "_viz_cactus", args = ["trunc", "raw"] },
+	{ task = "_viz_cactus", args = ["trunc", "raw"] },
+	{ task = "_viz_cactus", args = ["trunc", "ragtag"] },
+	{ task = "_viz_cactus", args = ["trunc", "ragtag"] },
+]
+
+[tasks._viz_pggb]
+args = ["version", "scaffold"]
+cmd = "pixi run Bandage image results/pggb/{{ scaffold }}_{{ version }}/P90-P15_{{ scaffold }}_{{ version }}_renamed.fasta.a65af12.11fba48.89da27b.smooth.final.gfa results/pggb/{{ scaffold }}_{{ version }}.svg"
+
+[tasks._viz_cactus]
+args = ["version", "scaffold"]
+cmd = "gunzip -k results/cactus/{{ version }}_{{ scaffold }}/pg_{{ version }}.gfa.gz && pixi run Bandage image results/cactus/{{ version }}_{{ scaffold }}/pg_{{ version }}.gfa results/cactus/{{ version }}_{{ scaffold }}.svg && rm results/cactus/{{ version }}_{{ scaffold }}/pg_{{ version }}.gfa"
 
 [dependencies]
 cactus = { version = ">=3.0.0,<4", channel = "bioconda" }
